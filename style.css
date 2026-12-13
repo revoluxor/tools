@@ -1,0 +1,82 @@
+/* ===== Variables y modo oscuro (solo afecta a la interfaz; el CV siempre es blanco) ===== */
+:root{--accent:#2563eb;--bg:#f4f5f7;--card:#fff;--text:#1f2937;--muted:#6b7280;--line:#e5e7eb;--err:#dc2626;--ok:#16a34a;--r:12px}
+[data-mode=dark]{--bg:#0f1115;--card:#181b22;--text:#e5e7eb;--muted:#9ca3af;--line:#2a2f3a}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font:15px/1.5 Inter,system-ui,sans-serif;background:var(--bg);color:var(--text)}
+/* ANIMACIÓN: transición suave al cambiar tema / modo oscuro */
+body,.bar,.card,input,textarea,select,.btn,.seg{transition:background-color .3s,color .3s,border-color .3s,box-shadow .2s,transform .2s}
+
+/* ===== Cabecera ===== */
+.bar{position:sticky;top:0;z-index:20;height:60px;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:0 20px;background:var(--card);border-bottom:1px solid var(--line)}
+.bar h1{font-size:17px;margin:0}
+.tools{display:flex;gap:12px;align-items:center}
+.seg{display:flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.seg button{border:0;background:none;color:var(--text);padding:6px 11px;cursor:pointer;font:600 13px Inter}
+.seg button.on{background:var(--accent);color:#fff}
+#themes{display:flex;gap:7px}
+#themes button{width:20px;height:20px;border-radius:50%;border:2px solid var(--card);box-shadow:0 0 0 1px var(--line);cursor:pointer;transition:transform .2s}
+#themes button:hover{transform:scale(1.2)}
+#themes button.on{box-shadow:0 0 0 2px var(--text)}
+
+/* ===== Layout ===== */
+.layout{display:grid;grid-template-columns:minmax(340px,460px) 1fr;gap:20px;padding:20px;max-width:1500px;margin:auto}
+.form-col{position:sticky;top:80px;align-self:start;max-height:calc(100vh - 100px);overflow:auto;padding-right:4px}
+.preview-col{min-width:0}
+
+/* ===== Formulario ===== */
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px;margin-bottom:14px}
+.card:hover{box-shadow:0 4px 18px rgba(0,0,0,.07)}
+.card .h{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+h3{margin:0;font-size:14px;color:var(--accent)}
+.fld{display:block;margin:8px 0}
+.fld>span{display:block;font-size:12px;font-weight:500;color:var(--muted);margin-bottom:3px}
+input,textarea,select{width:100%;padding:8px 10px;border:1.5px solid var(--line);border-radius:8px;background:var(--bg);color:var(--text);font:inherit}
+input:focus,textarea:focus,select:focus,button:focus-visible{outline:0;border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 25%,transparent)}
+input[type=range]{padding:0;accent-color:var(--accent)}
+.fld.err input,.fld.err textarea{border-color:var(--err)}
+.fld.ok input,.fld.ok textarea{border-color:var(--ok)}
+.msg{display:block;color:var(--err);font-size:12px}
+.btn{border:0;border-radius:8px;padding:8px 14px;background:var(--accent);color:#fff;font:600 13px Inter;cursor:pointer}
+.btn:hover{transform:translateY(-1px);box-shadow:0 4px 12px rgba(0,0,0,.18)}
+.btn.ghost{background:transparent;color:var(--text);border:1px solid var(--line)}
+.btn.blocked{opacity:.45}
+.ic{border:0;background:none;color:var(--muted);cursor:pointer;padding:2px 7px;border-radius:6px;font:inherit}
+.ic:hover{background:var(--bg);color:var(--text)}
+.row,.actions{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.row select{width:auto}
+
+/* ===== ANIMACIONES: añadir (fade + slide in) y eliminar (fade + slide out) ===== */
+.entry{border-top:1px dashed var(--line);margin-top:8px;padding-top:4px;transition:opacity .2s,transform .2s}
+.enter{animation:in .3s ease}
+.leaving{opacity:0;transform:translateX(16px)}
+@keyframes in{from{opacity:0;transform:translateY(-8px)}}
+/* ANIMACIÓN: colapsar el formulario en móvil (grid 1fr -> 0fr, sin medir alturas con JS) */
+.collapse{display:grid;grid-template-rows:1fr;transition:grid-template-rows .3s}
+.collapse>div{overflow:hidden}
+.collapse.closed{grid-template-rows:0fr}
+.toggle,.fab{display:none}
+
+.toast{position:fixed;bottom:80px;left:50%;transform:translateX(-50%);background:#111;color:#fff;padding:10px 16px;border-radius:8px;z-index:50;animation:in .25s}
+
+/* ===== Móvil / tablet ===== */
+@media(max-width:899px){
+  .layout{grid-template-columns:1fr;padding:12px}
+  .form-col{position:static;max-height:none;overflow:visible}
+  .toggle{display:block;width:100%;margin-bottom:12px}
+  .fab{display:block;position:fixed;right:16px;bottom:16px;z-index:30;border:0;border-radius:28px;padding:13px 18px;background:var(--accent);color:#fff;font:600 14px Inter;box-shadow:0 6px 20px rgba(0,0,0,.3);cursor:pointer}
+  .bar{padding:0 12px}.bar h1{font-size:15px}
+}
+@media(min-width:900px){.collapse.closed{grid-template-rows:1fr}}
+
+/* ===== Impresión: solo se imprime el CV ===== */
+@media print{
+  @page{size:A4;margin:12mm 0}
+  body{background:#fff}
+  .bar,.form-col,.actions,.fab,.toast{display:none!important}
+  .layout{display:block;padding:0}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+.imgf .thumb{display:block;max-height:70px;max-width:100%;margin:4px 0;border:1px solid var(--line);border-radius:6px;background:#fff}
+.imgf input{font-size:12px}
