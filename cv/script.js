@@ -20,7 +20,7 @@ const slug = () => (D.name || 'cv').trim().replace(/\s+/g, '-').replace(/[^\w-]/
    "ph_*" los placeholders y "e_*" los errores de validación. */
 const I18N = {
   es: {
-    title:'Generador de CV', busy:'Generando…', e_pdf:'No se pudo generar el PDF. Usa Imprimir → Guardar como PDF', imgFull:'Almacenamiento lleno: usa imágenes más pequeñas', img_exp:'Logo de la empresa', img_edu:'Logo de la institución', img_certs:'Imagen del diploma o certificado', img_proj:'Imagen del proyecto', example:'Cargar ejemplo', clear:'Limpiar todo', addSection:'+ Añadir sección',
+    title:'Creador de CV', back:'Volver', backTitle:'Volver a herramientas', intro:'Armá tu currículum completando el formulario: la vista previa se actualiza en vivo. Elegí idioma y color, y exportalo en PDF, imprimilo o descargalo en HTML. Tus datos se guardan solo en este navegador.', busy:'Generando…', e_pdf:'No se pudo generar el PDF. Usa Imprimir → Guardar como PDF', imgFull:'Almacenamiento lleno: usa imágenes más pequeñas', img_exp:'Logo de la empresa', img_edu:'Logo de la institución', img_certs:'Imagen del diploma o certificado', img_proj:'Imagen del proyecto', example:'Cargar ejemplo', clear:'Limpiar todo', addSection:'+ Añadir sección',
     pdf:'Exportar PDF', print:'Imprimir', html:'Descargar HTML', addEntry:'Añadir', remove:'Eliminar', hide:'Ocultar sección',
     s_personal:'Datos personales', s_summary:'Resumen profesional', s_exp:'Experiencia Laboral', s_edu:'Educación',
     s_skills:'Habilidades', s_proj:'Proyectos Destacados', s_langs:'Idiomas', s_certs:'Certificaciones',
@@ -36,7 +36,7 @@ const I18N = {
     view:'Ver CV', edit:'Editar', hideForm:'Ocultar formulario', showForm:'Mostrar formulario'
   },
   en: {
-    title:'CV Generator', busy:'Generating…', e_pdf:'Could not generate the PDF. Use Print → Save as PDF', imgFull:'Storage full: use smaller images', img_exp:'Company logo', img_edu:'Institution logo', img_certs:'Diploma or certificate image', img_proj:'Project image', example:'Load example', clear:'Clear all', addSection:'+ Add section',
+    title:'CV Creator', back:'Back', backTitle:'Back to tools', intro:'Build your résumé by filling in the form: the preview updates live. Pick a language and color, then export it as PDF, print it or download it as HTML. Your data stays only in this browser.', busy:'Generating…', e_pdf:'Could not generate the PDF. Use Print → Save as PDF', imgFull:'Storage full: use smaller images', img_exp:'Company logo', img_edu:'Institution logo', img_certs:'Diploma or certificate image', img_proj:'Project image', example:'Load example', clear:'Clear all', addSection:'+ Add section',
     pdf:'Export PDF', print:'Print', html:'Download HTML', addEntry:'Add', remove:'Remove', hide:'Hide section',
     s_personal:'Personal details', s_summary:'Professional Summary', s_exp:'Work Experience', s_edu:'Education',
     s_skills:'Skills', s_proj:'Featured Projects', s_langs:'Languages', s_certs:'Certifications',
@@ -56,7 +56,8 @@ const t = k => (I18N[S.lang] || I18N.es)[k] || '';
 
 /* ---------- 3) Estado ---------- */
 const ORDER = ['summary','exp','edu','skills','proj','langs','certs'];
-const THEMES = {blue:'#2563eb', green:'#059669', violet:'#7c3aed', slate:'#334155', rose:'#e11d48'};
+/* Colores del CV. "rvx" es el azul de marca Revoluxor (predeterminado); las claves antiguas siguen funcionando con datos ya guardados. */
+const THEMES = {rvx:'#0e7ba3', blue:'#2563eb', green:'#059669', violet:'#7c3aed', slate:'#334155', rose:'#e11d48'};
 const soft = h => { const n = parseInt(h.slice(1), 16); return `rgba(${n >> 16},${n >> 8 & 255},${n & 255},.12)`; }; // fondo suave (html2canvas no soporta color-mix)
 /* Esquema de las secciones repetibles: [clave, tipo]. La clave sirve de dato y de etiqueta i18n. */
 const SCHEMA = {
@@ -84,7 +85,7 @@ const sample = () => ({
 });
 
 let S = {lang:(localStorage.getItem('cv_lang') || ((navigator.language || '').startsWith('en') ? 'en' : 'es')),
-         theme:'blue', mode:'light', order:[...ORDER], hidden:[]};
+         theme:'rvx', mode:'dark', order:[...ORDER], hidden:[]};
 let D = sample();
 try { // Restaurar guardado automático
   const sv = JSON.parse(localStorage.getItem('cv_state'));
@@ -192,8 +193,10 @@ function applyTheme() {
   document.documentElement.dataset.mode = S.mode;
 }
 function chrome() {
-  document.documentElement.lang = S.lang; document.title = t('title');
-  $('#appTitle').textContent = '📄 ' + t('title');
+  document.documentElement.lang = S.lang; document.title = t('title') + ' · Revoluxor';
+  $('#appTitle').textContent = t('title');
+  $('#backLbl').textContent = t('back'); $('#backLink').setAttribute('aria-label', t('backTitle')); $('#backLink').title = t('backTitle');
+  $('#intro').textContent = t('intro');
   $$('#langSeg button').forEach(b => b.classList.toggle('on', b.dataset.lang === S.lang));
   $('#actions').innerHTML = [['pdf','pdf'],['print','print'],['html','html']].map(([a, k]) => `<button class="btn exp" data-act="${a}">${t(k)}</button>`).join('');
   $('#themes').innerHTML = Object.entries(THEMES).map(([k, c]) => `<button data-th="${k}" style="background:${c}" class="${k === S.theme ? 'on' : ''}" aria-label="${k}"></button>`).join('');

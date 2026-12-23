@@ -1,19 +1,28 @@
 /* ===== Variables y modo oscuro (solo afecta a la interfaz; el CV siempre es blanco) ===== */
-:root{--accent:#2563eb;--bg:#f4f5f7;--card:#fff;--text:#1f2937;--muted:#6b7280;--line:#e5e7eb;--err:#dc2626;--ok:#16a34a;--r:12px}
-[data-mode=dark]{--bg:#0f1115;--card:#181b22;--text:#e5e7eb;--muted:#9ca3af;--line:#2a2f3a}
+:root{--accent:#0e7ba3;--brand:#0e7ba3;--on-brand:#fff;--glow:transparent;--bg:#eef3fa;--card:#fff;--text:#0b1c33;--muted:#5b6f8c;--line:#d6e0ef;--err:#dc2626;--ok:#16a34a;--r:12px;--display:"Space Grotesk",Inter,system-ui,sans-serif}
+/* Identidad Revoluxor: la interfaz usa --brand (azul-cian de marca). --accent solo tiñe el CV y lo elige la persona con los círculos de color. */
+[data-mode=dark]{--brand:#1fb2e0;--on-brand:#04213a;--glow:#0c2547;--bg:#06142b;--card:#0a1d3a;--text:#eaf2ff;--muted:#8ea4c4;--line:#173761;--err:#ff8a8a;--ok:#4ade80}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;font:15px/1.5 Inter,system-ui,sans-serif;background:var(--bg);color:var(--text)}
+body{margin:0;font:15px/1.5 Inter,system-ui,sans-serif;background:radial-gradient(90% 420px at 50% 0,var(--glow),transparent 70%) no-repeat,var(--bg);color:var(--text)}
 /* ANIMACIÓN: transición suave al cambiar tema / modo oscuro */
 body,.bar,.card,input,textarea,select,.btn,.seg{transition:background-color .3s,color .3s,border-color .3s,box-shadow .2s,transform .2s}
 
 /* ===== Cabecera ===== */
 .bar{position:sticky;top:0;z-index:20;height:60px;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:0 20px;background:var(--card);border-bottom:1px solid var(--line)}
-.bar h1{font-size:17px;margin:0}
+.bar h1{font:600 17px var(--display);letter-spacing:-.01em;margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar .lead{display:flex;align-items:center;gap:12px;min-width:0}
+.mark{width:32px;height:32px;border-radius:50%;object-fit:cover;flex:none;border:1.5px solid var(--brand);box-shadow:0 0 14px color-mix(in srgb,var(--brand) 40%,transparent)}
+.back{display:inline-flex;align-items:center;gap:6px;flex:none;padding:6px 12px;border:1px solid var(--line);border-radius:99px;color:var(--muted);font-size:13px;font-weight:500;text-decoration:none;transition:color .2s,border-color .2s,transform .2s}
+.back:hover,.back:focus-visible{color:var(--text);border-color:var(--brand);transform:translateX(-2px);outline:0}
+.back:focus-visible{box-shadow:0 0 0 3px color-mix(in srgb,var(--brand) 30%,transparent)}
+/* Descripción de la herramienta */
+.intro-wrap{max-width:1500px;margin:auto;padding:16px 20px 0}
+.intro{margin:0;padding:12px 16px;border:1px solid var(--line);border-left:3px solid var(--brand);border-radius:var(--r);background:var(--card);color:var(--muted);font-size:14px;line-height:1.55;max-width:80ch}
 .tools{display:flex;gap:12px;align-items:center}
 .seg{display:flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
 .seg button{border:0;background:none;color:var(--text);padding:6px 11px;cursor:pointer;font:600 13px Inter}
-.seg button.on{background:var(--accent);color:#fff}
+.seg button.on{background:var(--brand);color:var(--on-brand)}
 #themes{display:flex;gap:7px}
 #themes button{width:20px;height:20px;border-radius:50%;border:2px solid var(--card);box-shadow:0 0 0 1px var(--line);cursor:pointer;transition:transform .2s}
 #themes button:hover{transform:scale(1.2)}
@@ -28,16 +37,16 @@ body,.bar,.card,input,textarea,select,.btn,.seg{transition:background-color .3s,
 .card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px;margin-bottom:14px}
 .card:hover{box-shadow:0 4px 18px rgba(0,0,0,.07)}
 .card .h{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
-h3{margin:0;font-size:14px;color:var(--accent)}
+h3{margin:0;font:600 14px var(--display);color:var(--brand)}
 .fld{display:block;margin:8px 0}
 .fld>span{display:block;font-size:12px;font-weight:500;color:var(--muted);margin-bottom:3px}
 input,textarea,select{width:100%;padding:8px 10px;border:1.5px solid var(--line);border-radius:8px;background:var(--bg);color:var(--text);font:inherit}
-input:focus,textarea:focus,select:focus,button:focus-visible{outline:0;border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 25%,transparent)}
-input[type=range]{padding:0;accent-color:var(--accent)}
+input:focus,textarea:focus,select:focus,button:focus-visible{outline:0;border-color:var(--brand);box-shadow:0 0 0 3px color-mix(in srgb,var(--brand) 25%,transparent)}
+input[type=range]{padding:0;accent-color:var(--brand)}
 .fld.err input,.fld.err textarea{border-color:var(--err)}
 .fld.ok input,.fld.ok textarea{border-color:var(--ok)}
 .msg{display:block;color:var(--err);font-size:12px}
-.btn{border:0;border-radius:8px;padding:8px 14px;background:var(--accent);color:#fff;font:600 13px Inter;cursor:pointer}
+.btn{border:0;border-radius:8px;padding:8px 14px;background:var(--brand);color:var(--on-brand);font:600 13px Inter;cursor:pointer}
 .btn:hover{transform:translateY(-1px);box-shadow:0 4px 12px rgba(0,0,0,.18)}
 .btn.ghost{background:transparent;color:var(--text);border:1px solid var(--line)}
 .btn.blocked{opacity:.45}
@@ -64,8 +73,14 @@ input[type=range]{padding:0;accent-color:var(--accent)}
   .layout{grid-template-columns:1fr;padding:12px}
   .form-col{position:static;max-height:none;overflow:visible}
   .toggle{display:block;width:100%;margin-bottom:12px}
-  .fab{display:block;position:fixed;right:16px;bottom:16px;z-index:30;border:0;border-radius:28px;padding:13px 18px;background:var(--accent);color:#fff;font:600 14px Inter;box-shadow:0 6px 20px rgba(0,0,0,.3);cursor:pointer}
+  .fab{display:block;position:fixed;right:16px;bottom:16px;z-index:30;border:0;border-radius:28px;padding:13px 18px;background:var(--brand);color:var(--on-brand);font:600 14px Inter;box-shadow:0 6px 20px rgba(0,0,0,.3);cursor:pointer}
   .bar{padding:0 12px}.bar h1{font-size:15px}
+  .intro-wrap{padding:12px 12px 0}
+}
+@media(max-width:640px){
+  .bar{position:static;height:auto;flex-wrap:wrap;padding:10px 12px;row-gap:10px}
+  .back span{display:none}.back{padding:6px 9px}
+  .tools{width:100%;justify-content:space-between}
 }
 @media(min-width:900px){.collapse.closed{grid-template-rows:1fr}}
 
@@ -73,7 +88,7 @@ input[type=range]{padding:0;accent-color:var(--accent)}
 @media print{
   @page{size:A4;margin:12mm 0}
   body{background:#fff}
-  .bar,.form-col,.actions,.fab,.toast{display:none!important}
+  .bar,.intro-wrap,.form-col,.actions,.fab,.toast{display:none!important}
   .layout{display:block;padding:0}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
